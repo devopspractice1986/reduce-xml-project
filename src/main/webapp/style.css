@@ -2,7 +2,7 @@
 html{scroll-behavior:smooth}
 body{font-family:Arial,Helvetica,sans-serif;background:#020d1d;color:#fff;overflow-x:hidden}
 .topbar{height:34px;background:#021a33;border-bottom:1px solid #078fd0;overflow:hidden;white-space:nowrap}
-.ticker{width:max-content;height:100%;display:flex;align-items:center;gap:7px;font-size:11px;color:#d7e8f6;animation:ticker 32s linear infinite}
+.ticker{width:max-content;height:90%;display:flex;align-items:center;gap:7px;font-size:11px;color:#d7e8f6;animation:ticker 32s linear infinite}
 .phone{color:#08b8ff;font-weight:bold;font-size:12px}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
