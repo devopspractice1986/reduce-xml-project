@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('git checkout') {
+            steps {
+                echo "Cloning the git project repo"
+				git branch: 'main',
+				url: 'https://github.com/devopspractice1986/reduce-xml-project.git'
+            }
+        }
+    
+        stage('Build Artifact') {
+            steps {
+                echo "Build the artifact using the maven"
+				sh 'mvn clean install'
+            }
+        }
+	
+        stage('deploy') {
+            steps {
+                echo "Deploying to Tomcat"
+				deploy adapters: [tomcat9(alternativeDeploymentContext: '',
+				credentialsId: 'tomcat', path: '', 	
+				url: 'http://98.81.143.185:8090/')], 
+				contextPath: 'Yellow',
+				war: '**/*.war'
+            }
+        }
+    }
+}	
+	
